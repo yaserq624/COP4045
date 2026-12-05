@@ -1,0 +1,9 @@
+<form method="get" action="{{ url_for('search') }}">
+    <label for="search-author">Author</label>
+    <input id="search-author" name="author" value="{{ filters.get('author', '') }}">
+    <label for="search-words">Words in the comment</label>
+    <input id="search-words" name="words" value="{{ filters.get('words', '') }}">
+    <label for="search-hashtags">Hashtags</label>
+    <input id="search-hashtags" name="hashtags" value="{{ filters.get('hashtags', '') }}">
+    <button type="submit">Search</button>
+</form>

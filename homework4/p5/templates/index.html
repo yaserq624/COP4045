@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Comments</h1>
+<h2>Post a comment</h2>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="{{ url_for('index') }}">
+    <label for="name">Name</label>
+    <input id="name" name="name" value="{{ name }}" required>
+    <label for="comment">Comment</label>
+    <textarea id="comment" name="comment" rows="4" required>{{ comment }}</textarea>
+    <label for="tags">Hashtags (separate with spaces or commas)</label>
+    <input id="tags" name="hashtags" value="{{ tags }}">
+    <button type="submit">Post comment</button>
+</form>
+<h2>Search comments</h2>
+{% include "_search_form.html" %}
+<h2>All comments</h2>
+{% with empty_message = "No comments yet." %}
+    {% include "_comments_table.html" %}
+{% endwith %}
+{% endblock %}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Comments{% endblock %}</title>
+    <style>
+        body { font: 1rem/1.5 system-ui, sans-serif; max-width: 60rem; margin: 2rem auto; padding: 0 1rem; }
+        form { display: grid; gap: .5rem; max-width: 32rem; }
+        input, textarea, button { font: inherit; padding: .4rem; }
+        button { justify-self: start; }
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: .5rem; border: 1px solid #bbb; text-align: left; vertical-align: top; }
+        th { background: #f1f4f8; }
+        .comment { white-space: pre-wrap; overflow-wrap: anywhere; }
+        footer { margin-top: 2rem; border-top: 1px solid #bbb; padding-top: 1rem; }
+    </style>
+</head>
+<body>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>Yaser Qazait</footer>
+</body>
+</html>

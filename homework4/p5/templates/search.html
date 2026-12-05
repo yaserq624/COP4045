@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Search comments{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('index') }}">Back to comments</a></p>
+<h1>Search comments</h1>
+{% include "_search_form.html" %}
+<h2>Matching comments</h2>
+{% with empty_message = "No matching comments." %}
+    {% include "_comments_table.html" %}
+{% endwith %}
+{% endblock %}

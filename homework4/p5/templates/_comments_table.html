@@ -1,0 +1,24 @@
+<div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th scope="col">Author</th>
+                <th scope="col">Timestamp</th>
+                <th scope="col">Comment</th>
+                <th scope="col">Hashtags</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in comments %}
+                <tr>
+                    <td>{{ row.author }}</td>
+                    <td>{{ row.timestamp }}</td>
+                    <td class="comment">{{ row.comment }}</td>
+                    <td>{{ row.hashtags }}</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="4">{{ empty_message }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
